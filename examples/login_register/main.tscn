@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://c5e8oewrl063w"]
+
+[ext_resource type="Script" uid="uid://b7trsqtxd1pn3" path="res://examples/login_register/login_register_buttons.gd" id="1_0rv8y"]
+[ext_resource type="PackedScene" uid="uid://cgovrpsluh7r8" path="res://examples/login_register/register.tscn" id="2_urp2g"]
+[ext_resource type="PackedScene" uid="uid://c0p4tjag33vvx" path="res://examples/login_register/login.tscn" id="3_fg742"]
+
+[node name="Main" type="Control" unique_id=74191512]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1086521822]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LoginRegisterButtons" type="HBoxContainer" parent="VBoxContainer" unique_id=983543379]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+script = ExtResource("1_0rv8y")
+
+[node name="Login" type="Button" parent="VBoxContainer/LoginRegisterButtons" unique_id=1038433163]
+custom_minimum_size = Vector2(100, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Login"
+
+[node name="Register" type="Button" parent="VBoxContainer/LoginRegisterButtons" unique_id=254147586]
+custom_minimum_size = Vector2(100, 32)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Register"
+
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=230324681]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Register" parent="VBoxContainer/Control" unique_id=1373408369 instance=ExtResource("2_urp2g")]
+visible = false
+layout_mode = 1
+
+[node name="Login" parent="VBoxContainer/Control" unique_id=962917570 instance=ExtResource("3_fg742")]
+layout_mode = 1
+
+[connection signal="pressed" from="VBoxContainer/LoginRegisterButtons/Login" to="VBoxContainer/LoginRegisterButtons" method="_on_login_pressed"]
+[connection signal="pressed" from="VBoxContainer/LoginRegisterButtons/Register" to="VBoxContainer/LoginRegisterButtons" method="_on_register_pressed"]
+[connection signal="register_success" from="VBoxContainer/Control/Register" to="VBoxContainer/LoginRegisterButtons" method="_on_register_register_success"]
+[connection signal="login_success" from="VBoxContainer/Control/Login" to="VBoxContainer/LoginRegisterButtons" method="_on_login_login_success"]

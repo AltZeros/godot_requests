@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://c0p4tjag33vvx"]
+
+[ext_resource type="Script" uid="uid://cpofj3nt8b3se" path="res://examples/login_register/login.gd" id="1_erdtq"]
+[ext_resource type="Script" uid="uid://bk4ucyty8fff2" path="res://examples/login_register/env.gd" id="2_c8aa6"]
+
+[sub_resource type="Resource" id="Resource_cwi1c"]
+script = ExtResource("2_c8aa6")
+api_url = "http://127.0.0.1:8000"
+metadata/_custom_type_script = "uid://bk4ucyty8fff2"
+
+[node name="Login" type="Control" unique_id=1373408369]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_erdtq")
+env = SubResource("Resource_cwi1c")
+
+[node name="Form" type="VBoxContainer" parent="." unique_id=2114064179]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.5
+offset_top = -68.0
+offset_right = 180.5
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Email" type="HBoxContainer" parent="Form" unique_id=1624110650]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Form/Email" unique_id=652036826]
+layout_mode = 2
+text = "Email              "
+
+[node name="Email" type="LineEdit" parent="Form/Email" unique_id=314698256]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+placeholder_text = "user@example.com"
+
+[node name="Password" type="HBoxContainer" parent="Form" unique_id=1253571543]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Form/Password" unique_id=1853207032]
+layout_mode = 2
+text = "Password      "
+
+[node name="Password" type="LineEdit" parent="Form/Password" unique_id=941271137]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+placeholder_text = "MyStrongestPassword"
+secret = true
+
+[node name="SendButton" type="Button" parent="Form" unique_id=1090249215]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Send"
+
+[node name="ErrorsLabel" type="Label" parent="Form" unique_id=1492409374]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[connection signal="pressed" from="Form/SendButton" to="." method="_on_send_button_pressed"]

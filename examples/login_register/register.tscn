@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://cgovrpsluh7r8"]
+
+[ext_resource type="Script" uid="uid://cdjt3ki2c6y7y" path="res://examples/login_register/register.gd" id="1_4g2ki"]
+[ext_resource type="Script" uid="uid://bk4ucyty8fff2" path="res://examples/login_register/env.gd" id="2_8g5lp"]
+
+[sub_resource type="Resource" id="Resource_4h71n"]
+script = ExtResource("2_8g5lp")
+api_url = "http://127.0.0.1:8000"
+metadata/_custom_type_script = "uid://bk4ucyty8fff2"
+
+[node name="Register" type="Control" unique_id=1373408369]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4g2ki")
+env = SubResource("Resource_4h71n")
+
+[node name="Form" type="VBoxContainer" parent="." unique_id=606887466]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.5
+offset_top = -68.0
+offset_right = 180.5
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Email" type="HBoxContainer" parent="Form" unique_id=1286025932]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Form/Email" unique_id=794594410]
+layout_mode = 2
+text = "Email              "
+
+[node name="Email" type="LineEdit" parent="Form/Email" unique_id=606080293]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+placeholder_text = "user@example.com"
+
+[node name="Username" type="HBoxContainer" parent="Form" unique_id=723682039]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Form/Username" unique_id=337707777]
+layout_mode = 2
+text = "Username     "
+
+[node name="Username" type="LineEdit" parent="Form/Username" unique_id=903034200]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+placeholder_text = "MyUsername"
+
+[node name="Password" type="HBoxContainer" parent="Form" unique_id=2023068975]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Form/Password" unique_id=747223168]
+layout_mode = 2
+text = "Password      "
+
+[node name="Password" type="LineEdit" parent="Form/Password" unique_id=1139504376]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+placeholder_text = "MyStrongestPassword"
+secret = true
+
+[node name="PasswordConfirm" type="HBoxContainer" parent="Form" unique_id=1669553669]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Form/PasswordConfirm" unique_id=984250578]
+layout_mode = 2
+text = "ConfirmPsw "
+
+[node name="PasswordConfirm" type="LineEdit" parent="Form/PasswordConfirm" unique_id=1804737496]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+placeholder_text = "MyStrongestPasswordConfirm"
+secret = true
+
+[node name="SendButton" type="Button" parent="Form" unique_id=843853171]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Send"
+
+[node name="ErrorsLabel" type="Label" parent="Form" unique_id=1533779368]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[connection signal="pressed" from="Form/SendButton" to="." method="_on_send_button_pressed"]

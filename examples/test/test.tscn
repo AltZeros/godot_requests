@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cablkc81rugpe"]
+
+[ext_resource type="Script" uid="uid://nfhqg54c6wov" path="res://examples/test/test.gd" id="1_37kl0"]
+
+[node name="Test" type="Control" unique_id=1289871093]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_37kl0")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=186790770]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer" unique_id=1604006370]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Control2" type="VBoxContainer" parent="HBoxContainer/HBoxContainer" unique_id=40332693]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="Button_one" type="Button" parent="HBoxContainer/HBoxContainer/Control2" unique_id=1535283326]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 16
+text = "Request Text"
+
+[node name="Button_two" type="Button" parent="HBoxContainer/HBoxContainer/Control2" unique_id=1918067681]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 16
+text = "Request Fact"
+
+[node name="Control" type="VBoxContainer" parent="HBoxContainer/HBoxContainer" unique_id=902381765]
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="Label" type="Label" parent="HBoxContainer/HBoxContainer/Control" unique_id=1530212403]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[connection signal="pressed" from="HBoxContainer/HBoxContainer/Control2/Button_one" to="." method="_on_button_one_pressed"]
+[connection signal="pressed" from="HBoxContainer/HBoxContainer/Control2/Button_two" to="." method="_on_button_two_pressed"]

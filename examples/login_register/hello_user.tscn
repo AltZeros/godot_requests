@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b0ap68ql1iw7f"]
+
+[ext_resource type="Script" uid="uid://blyfxf0emcaey" path="res://tests/login_register/hello_user.gd" id="1_iq2eb"]
+[ext_resource type="Script" uid="uid://bk4ucyty8fff2" path="res://tests/login_register/env.gd" id="2_rkf0a"]
+
+[sub_resource type="Resource" id="Resource_rkf0a"]
+script = ExtResource("2_rkf0a")
+api_url = "http://127.0.0.1:8000"
+metadata/_custom_type_script = "uid://bk4ucyty8fff2"
+
+[node name="HelloWorld" type="Control" unique_id=1981939231]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iq2eb")
+env = SubResource("Resource_rkf0a")
+
+[node name="Label" type="Label" parent="." unique_id=2071925136]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Hola Bienvenido!"

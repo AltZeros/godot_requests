@@ -1,0 +1,30 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+/ios/
+/linuxbsd/
+/macos/
+/windows/
+*.export*
+*.pck
+*.zip
+
+# Python ignores
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+*.egg-info/
+.pytest_cache/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
